@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 
 def create_fuzzy_labels(row, num_classes_rec=3, num_classes_band=3):
     """
@@ -48,7 +47,6 @@ def create_fuzzy_labels(row, num_classes_rec=3, num_classes_band=3):
             else: band_probs = np.array([0.05, 0.10, 0.85])
 
     return torch.tensor(rec_probs, dtype=torch.float32), torch.tensor(band_probs, dtype=torch.float32)
-
 
 class FuzzyCrossEntropyLoss(nn.Module):
     """
